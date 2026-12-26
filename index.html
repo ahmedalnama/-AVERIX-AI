@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVERIX AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#080d1b;
+color:white;
+font-family:Arial,sans-serif;
+}
+header{
+padding:22px;
+background:#101a32;
+border-bottom:1px solid #263c65;
+}
+.logo{
+font-size:27px;
+font-weight:bold;
+color:#55aaff;
+}
+header p{color:#a9b9d6;margin-bottom:0}
+main{padding:16px;max-width:750px;margin:auto}
+.card{
+background:#111d35;
+border:1px solid #263c65;
+border-radius:16px;
+padding:17px;
+margin-bottom:15px;
+}
+h2{font-size:19px;color:#65b7ff}
+textarea{
+width:100%;
+min-height:100px;
+background:#091326;
+border:1px solid #34517e;
+border-radius:12px;
+color:white;
+padding:13px;
+font-size:16px;
+resize:vertical;
+}
+button{
+border:0;
+border-radius:10px;
+padding:12px 16px;
+background:linear-gradient(100deg,#1679e8,#7545dc);
+color:white;
+font-size:15px;
+font-weight:bold;
+margin-top:10px;
+cursor:pointer;
+}
+button.secondary{background:#263b61}
+#board{
+background:#f7f9ff;
+color:#17213b;
+border-radius:12px;
+padding:20px;
+min-height:180px;
+font-size:19px;
+line-height:2;
+white-space:pre-wrap;
+}
+#chat{
+height:190px;
+overflow:auto;
+background:#091326;
+padding:12px;
+border-radius:12px;
+}
+.msg{
+padding:11px;
+border-radius:10px;
+margin:8px 0;
+line-height:1.7;
+}
+.user{background:#183c70}
+.bot{background:#263052}
+footer{
+text-align:center;
+color:#7184a6;
+padding:20px;
+font-size:12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">✦ AVERIX AI</div>
+<p>معلّمك الذكي... افهم وتعلّم بطريقة جديدة</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>🤖 المحادثة الذكية</h2>
+<div id="chat">
+<div class="msg bot">
+أهلاً بك في AVERIX AI!<br>
+أنا مساعدك التعليمي. اكتب سؤالك للبدء.
+</div>
+</div>
+<textarea id="question" placeholder="اكتب سؤالك هنا..."></textarea>
+<button onclick="sendMessage()">إرسال السؤال</button>
+</div>
+
+<div class="card">
+<h2>📚 السبورة التعليمية</h2>
+<div id="board">مرحباً بك في سبورة AVERIX AI ✨
+
+اكتب شرحك أو الدرس الذي تريد عرضه هنا.</div>
+<button onclick="showBoard()">اعرض على السبورة</button>
+<button class="secondary" onclick="speak()">🔊 اقرأ بصوت</button>
+<button class="secondary" onclick="stopSpeak()">إيقاف الصوت</button>
+</div>
+
+<div class="card">
+<h2>🎓 هدفنا</h2>
+<p>التعلم خطوة بخطوة، فهم الدروس، طرح الأسئلة والتدرب على حل المسائل.</p>
+</div>
+
+</main>
+
+<footer>
+AVERIX AI © 2026
+<br><br>
+LEARN SMARTER
+</footer>
+
+<script>
+function sendMessage(){
+let q=document.getElementById("question");
+let chat=document.getElementById("chat");
+if(!q.value.trim())return;
+
+let user=document.createElement("div");
+user.className="msg user";
+user.textContent=q.value;
+chat.appendChild(user);
+
+let bot=document.createElement("div");
+bot.className="msg bot";
+bot.textContent="وصل سؤالك! هذه نسخة تجريبية من AVERIX AI. سيتم ربط محرك الذكاء الاصطناعي حتى أستطيع تحليل الأسئلة وشرحها خطوة بخطوة.";
+chat.appendChild(bot);
+
+q.value="";
+chat.scrollTop=chat.scrollHeight;
+}
+
+function showBoard(){
+let q=document.getElementById("question").value;
+if(!q.trim()){
+q="اكتب الدرس أو السؤال الذي تريد شرحه.";
+}
+document.getElementById("board").textContent=q;
+}
+
+function speak(){
+let text=document.getElementById("board").innerText;
+if(!window.speechSynthesis){
+alert("القراءة الصوتية غير مدعومة في هذا المتصفح");
+return;
+}
+speechSynthesis.cancel();
+let msg=new SpeechSynthesisUtterance(text);
+msg.lang="ar-SA";
+msg.rate=0.9;
+speechSynthesis.speak(msg);
+}
+
+function stopSpeak(){
+speechSynthesis.cancel();
+}
+</script>
+
+</body>
+</html>
